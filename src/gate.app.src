@@ -1,0 +1,8 @@
+{application, gate, [
+    {description, "A supervised admission gate"},
+    {vsn, "0.1.0"},
+    {registered, [gate_server, gate_sup]},
+    {mod, {gate_app, []}},
+    {applications, [kernel, stdlib]},
+    {modules, []}
+]}.

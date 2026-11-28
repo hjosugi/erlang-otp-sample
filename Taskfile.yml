@@ -1,0 +1,29 @@
+version: '3'
+
+tasks:
+  default:
+    desc: 操作一覧
+    cmds:
+      - task --list
+
+  setup:
+    desc: 必要なツールと依存関係を準備
+    cmds:
+      - "rebar3 compile"
+
+  run:
+    desc: Erlang の入場ゲートを起動
+    cmds:
+      - "rebar3 compile"
+      - "erl -noshell -pa _build/default/lib/gate/ebin -eval 'gate_demo:run(), halt().'"
+
+  test:
+    desc: サンプルの動作をテスト
+    cmds:
+      - "rebar3 eunit"
+
+  shell:
+    desc: 対話シェルでアプリを操作
+    interactive: true
+    cmds:
+      - rebar3 shell --apps gate
